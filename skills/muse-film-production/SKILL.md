@@ -4,7 +4,7 @@ description: Produce a complete short film with Muse — Muse Image for stills a
 license: CC-BY-4.0
 metadata:
   author: Yousuf Azhar and Chotoo
-  version: "1.0.0"
+  version: "1.1.0"
   source-film: "The Empty Handi (2026) — https://youtu.be/l-Cotiis8lQ"
 ---
 
@@ -77,6 +77,17 @@ to invent every mouth shape and warps the whole face instead.
 
 Pilot the route on the hardest shot at final resolution and grade, and get
 the user's verdict before producing anything else.
+
+## Generation discipline — one at a time, probe first
+
+The video provider runs out of daytime capacity and fails generations with
+upstream errors (502/503). When that happens, a parallel burst burns the
+whole batch. Generate clips strictly one at a time, sequentially, never in
+a parallel burst. Make the first generation of a run a probe: on the FIRST
+upstream error (502/503) in a run, stop generating for that run entirely,
+log a provider-overload stand-down, finish bookkeeping, and try again next
+run. Content or integrity refusals are not upstream errors — handle those
+under the standing refusal rule, not by standing down.
 
 ## Step 4 — Verify gate: measure every clip
 
