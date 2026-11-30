@@ -39,7 +39,8 @@ Objects in frame, and nothing else: [numbered list of script-named objects only]
 Characters: [one exhaustive locked description per character, pasted verbatim].
 Action: [the one meaningful action of this shot].
 No live action, no photorealism, no photographic texture, no ornament,
-no pattern, no extra objects, no extra people.
+no pattern, no extra objects, no extra people, no subtitles, no captions,
+no on-screen text.
 ```
 
 ## Surface Lock table (required for every project)
@@ -62,5 +63,6 @@ A still or clip fails, and is regenerated, if any one of these is true:
 - A surface colour differs from the Surface Lock table.
 - A character's outfit differs from the locked wardrobe.
 - A character's design drifts from the locked description.
+- It contains burned-in subtitles, captions, or any on-screen text.
 
 Fix failures at the still stage, where fixes are cheap. Do not animate a failed still.
