@@ -1,6 +1,6 @@
 # Paintbox Anime — Visual Style
 
-The house style from *The Empty Handi*: the Paintbox discipline — flat
+The default style of this process, from *The Empty Handi*: the Paintbox discipline — flat
 colour, few objects, locked surfaces — drawn as anime instead of realism.
 Purpose: consistency. A simple flat design can be repeated the same way in
 every shot. Photographic detail cannot.
@@ -9,7 +9,7 @@ every shot. Photographic detail cannot.
 
 | ID | Rule |
 |---|---|
-| PA-1 | Anime only. Never live action. Never photorealism. Never a mix of anime and live action in one film. |
+| PA-1 | Within this style: anime only. Never live action. Never photorealism. Never a mix of anime and live action in one film. |
 | PA-2 | Flat colour first. Every surface is one locked flat colour. Shading is simple anime cel shading, or none. |
 | PA-3 | One simple repeatable texture per surface, or no texture. No photographic mottling, weathering, stains, grain noise, or one-off variation. |
 | PA-4 | Few objects. A set contains only the objects the script names. No background clutter, posters, or decoration the script does not name. |
