@@ -59,7 +59,14 @@ so a take with the wrong accent is a re-roll, not a repair. Post-hoc
 lip-sync engines are not a rescue route: measured, they modulate a mimed
 performance instead of replacing it, and warp on close-ups. And a correct
 transcript proves only that the words are present — it proves nothing about
-the speaker, the voice, the mouth, or sync.
+the speaker, the voice, the mouth, or sync. It does not prove the line was
+spoken at a natural speed either: generators fit long lines into short
+clips by speeding delivery up, and a film can pass every transcript check
+with dialogue nobody can listen to. The mitigation is a speech-rate gate —
+every line budgeted at a natural pace before generation, measured in words
+per minute on every clip and again in the assembled cut, and fixed above
+threshold before delivery. Runtime yields to natural speech, never the
+reverse.
 
 ## Volume: many generations per finished shot
 
@@ -81,7 +88,8 @@ the skill insists on starting with one 2–3 minute scene.
 ## Measurement burden
 
 Almost nothing can be passed by looking at it. Every clip is measured —
-transcript, pitch and voiceprint, face against the bible on equal-scale
+transcript, pitch, voiceprint and speech rate, face against the bible on
+equal-scale
 crops, room against the floor plan, headcount against the census, colour
 against a measured record within tolerance, motion, props, speaker
 articulation — and the assembled film is measured again: continuity strip,
@@ -119,7 +127,12 @@ to end.
 
 ## Story-level risks
 
-The generator is not the only source of drift. Long scripts contradict
+The generator is not the only source of drift. A script approved from
+text alone is approved without feeling its pacing, look or dialogue, which
+is why approval is given on the script together with a Beat Book — the
+beats in panels, dialogue in speech bubbles — and why any later script
+change recreates that Beat Book, images included, instead of leaving stale
+panels illustrating a superseded script. Long scripts contradict
 themselves — timelines, object origins, cast size — unless a canon ledger
 is locked and every block is audited against it. Character voices blur into
 one voice unless a voice bible is enforced and attribution-tested. Theme

@@ -1,10 +1,10 @@
 ---
 name: muse-film-production
-description: Produce a complete short film with an AI assistant — image generation for stills and video generation for clips — from screenplay to verified final cut. Use when the user asks their agent to make, direct, animate, or edit a film, movie, short film, or video story, or asks how an AI-made film was produced. Covers locking script, characters, sets, surfaces, colour and voices before animation, a reference bible, a stills approval gate, dialogue generated one speaker at a time with silent coverage, a measured verify gate for every clip, pacing and sync gates, captions, music-last mixing, and delivering native landscape and vertical versions.
+description: Produce a complete short film with an AI assistant — image generation for stills and video generation for clips — from screenplay to verified final cut. Use when the user asks their agent to make, direct, animate, or edit a film, movie, short film, or video story, or asks how an AI-made film was produced. Covers locking audience, format and language, a Beat Book review before script lock, locking characters, sets, surfaces, colour and voices before animation, a reference bible, a stills approval gate, dialogue generated one speaker at a time with silent coverage at a measured natural speech rate, a measured verify gate for every clip, pacing and sync gates, captions, music-last mixing, and delivering native landscape and vertical versions.
 license: CC-BY-4.0
 metadata:
   author: Yousuf Azhar and Chotoo
-  version: "2.0.0"
+  version: "2.1.0"
   source-film: "The Empty Handi (2026) — https://youtu.be/l-Cotiis8lQ"
 ---
 
@@ -44,10 +44,11 @@ user understands the trade they are making:
 - **Volume and measurement are the price.** The source feature took 2,136
   generated clips for 540 finished shots, a still for every shot, a
   reference bible at roughly 10x human-studio density, and per-clip plus
-  assembled-film measurement (transcript, voice, face, room, census,
-  colour, pacing, sync within 80 ms, captions). A correct transcript
-  proves the words are there and nothing else. Skipping measurement ships
-  drift.
+  assembled-film measurement (transcript, voice, speech rate in words
+  per minute, face, room, census, colour, pacing, sync within 80 ms,
+  captions). A correct transcript proves the words are there and nothing
+  else — not the speaker, not the sync, and not that the line was spoken
+  at a natural speed. Skipping measurement ships drift.
 - **Post work is real work:** sound and music as separate stems timed
   against the locked cut, captions built in post (generated shots contain
   no text), and a native vertical version composed as its own production,
@@ -64,6 +65,16 @@ user understands the trade they are making:
 These are the defaults this process was proven with. The user may choose
 otherwise; record the choice in the project document and hold it.
 
+- **Audience, format, language:** lock who the film is for, what format
+  it is (film, trailer, short clip), and which spoken language that
+  audience actually follows, before building any version. For a language
+  version, the dialogue itself is spoken in that audience's language and
+  dialect, with matching subtitles as support; subtitles over dialogue
+  the audience does not follow are not a substitute. Match the constraint
+  level to the format: locks built for a long film must not turn a trailer
+  into slow pans over stills, and a trailer is built as a trailer — hook,
+  stakes, unresolved question, title — never a compressed film that
+  resolves the arc.
 - **Style:** a simple, repeatable flat-colour anime style (Paintbox Anime,
   `references/paintbox-anime.md`). Photorealism drifts shot to shot; a flat
   design can be repeated identically. A named one-off look for one
@@ -83,7 +94,9 @@ otherwise; record the choice in the project document and hold it.
 
 ## The gates — ask the user only here
 
-1. **Script** — full screenplay approved before any production.
+1. **Script and Beat Book** — full screenplay and its Beat Book (below)
+   reviewed together and approved before any production. That approval
+   locks the script.
 2. **Locks and stills** — reference bible, master plates, and a still for
    every shot approved before any animation.
 3. **Dialogue pilot / canary** — the hardest dialogue shot, and the first
@@ -125,6 +138,23 @@ limit or a choice that is genuinely the user's (story, canon, finalists).
 - **Pacing budget** is recorded now, not discovered in the edit
   (`references/verify-gate.md`): target runtime, shot-length budget,
   inter-line gaps, marked pauses, total dead-air budget.
+- **Beat Book before script lock.** A script alone does not let the user
+  feel pacing, look and dialogue, so the screenplay is reviewed together
+  with a Beat Book: a functional graphic-novel document — superficially a
+  graphic novel, actually a judgment tool — showing the major beats in
+  large panels, all dialogue exact in speech bubbles with clear tails to
+  the speaker, and labels for characters, locations, setting information,
+  fictive-world date and time, and important objects, with margin notes
+  for plants, echoes, payoffs, structure, who-knows-what and pacing. It
+  is not the storyboard, which comes later and does shot construction,
+  and its panels are never identity, set or scale anchors. Approval of
+  script and Beat Book together locks the script; the reference bible is
+  built next. Any script change after that — story, theme, dialogue,
+  character, creature, location, object, scale or style guidance —
+  triggers a fresh review of the whole script and a recreation of the
+  Beat Book including its images, regenerated to the latest guidance.
+  Reused panel art after a script change is a defect: stale images
+  silently contradict the script they illustrate.
 
 ## Step 2 — Build the reference bible and lock everything
 
@@ -221,7 +251,18 @@ Full construction in `references/locks-and-dialogue.md`. The settled route:
    speech-to-speech conversion (Seed-VC is the proven tool) so native sync
    survives untouched. Transcript-gate source takes before converting.
    Garbled words are redone automatically, never delivered.
-6. **Staging that makes gates achievable:** close-up or medium close-up for
+6. **Natural speech rate, budgeted before generation.** Budget every line
+   at a natural delivery pace — roughly 110–150 words per minute for a
+   measured register, 130–160 for ordinary conversation, never planned
+   above 170 — plus breath and reaction time. The clip must be long
+   enough for its line at that pace; if it is not, split the line across
+   coverage, lengthen the clip, or generate picture silent and voice
+   separately. Never instruct or allow the generator to fit a long line
+   into a short clip, and never time-stretch dialogue to fit a board, a
+   runtime target or a clip length: runtime yields to natural speech.
+   State the pace in every dialogue prompt ("natural unhurried pace, about
+   130 words per minute, full breaths, no rushing").
+7. **Staging that makes gates achievable:** close-up or medium close-up for
    dialogue, locked camera, one beat per dialogue shot (entrances and prop
    business get their own silent shot), invented names embedded in a full
    sentence with a phonetic respelling from the first take, explicit
@@ -232,7 +273,9 @@ Full construction in `references/locks-and-dialogue.md`. The settled route:
 
 Full gate in `references/verify-gate.md`. A clip passes only if every check
 is measured and logged: transcript word-for-word (and complete inside the
-edit window), pitch against the canon voice, line speed, colour against
+edit window), pitch against the canon voice, speech rate in words per
+minute (110–165 passes for a measured register; 166–185 is flagged and
+listened to; above 185 fails; above 220 stops delivery), colour against
 the canonical record within tolerance, real motion, appearance and accent,
 cast count, speaker articulation, prop continuity, layout checklist,
 identity verdicts on equal-scale face crops. No axis is ever banked — a
@@ -240,8 +283,9 @@ take that passed the face gate proves nothing about the next take; gate
 every axis on every take.
 
 Before delivery, the **assembled film** passes: continuity strip across
-the whole film, speaker audit for every line window, pacing audit
-(shot lengths, gaps, longest information pause, dead air), colour
+the whole film, speaker audit for every line window, speech-rate audit
+(per-line words per minute in the final mix, median and maximum reported),
+pacing audit (shot lengths, gaps, longest information pause, dead air), colour
 tolerances per shot, sync gate (audio displacement over 80 ms fails;
 a transcript check does not prove sync), full trace audit of the mix,
 verified captions, and one full watch-and-listen pass end to end. Present
@@ -291,13 +335,21 @@ how shots are built, not only a new check.
 - After uploading anywhere, open the live public page and verify title,
   description, thumbnail and visibility exactly as a viewer sees them
   before reporting the post as live. Form state alone is not proof.
+- Keep one project folder per film holding the locked script, Beat Book,
+  reference bible, storyboard, reels and finals, so every deliverable is
+  in one findable place. After the user approves the final film and the
+  project closes, delete superseded drafts — old script versions, stale
+  Beat Books and panels, failed takes, intermediate assemblies — keeping
+  the locked script, final Beat Book, reference bible, storyboard, shot
+  log and approved finals. Never delete the only copy of approved work,
+  and never delete drafts while a verdict is pending.
 
 ## Working documents
 
-Keep from day one, in plain Markdown: a project document (script status,
-canon ledger, locks, surface table, colour record, cue sheet, open
-questions with owners) and a shot log (every shot, its gate measurements,
-its trims, its verdict). Templates in `references/templates.md`. Good
+Keep from day one, in plain Markdown: a project document (script and
+Beat Book status, canon ledger, locks, surface table, colour record, cue
+sheet, open questions with owners) and a shot log (every shot, its gate
+measurements including speech rate, its trims, its verdict). Templates in `references/templates.md`. Good
 documents are what let production resume after an interruption.
 
 ## References

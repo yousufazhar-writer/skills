@@ -12,9 +12,21 @@ No axis is ever banked: gate every axis on every take, lock gates first.
   word level against the take itself: first word after the edit window
   opens, last word before it closes — a window can open mid-line and pass a
   script check while the film starts mid-sentence.
-- **Pitch and speed.** Median pitch of each line in a narrow band around
-  the canon voice; speed natural, not sped up or slowed down. Flag before
-  assembly, not after the user hears it.
+- **Pitch and speech rate.** Median pitch of each line in a narrow band
+  around the canon voice — sped-up audio often rises in pitch, so a clip
+  sharply above that character's median is flagged for listening. Speech
+  rate is measured, never eyeballed: speech start and end from word
+  timestamps or voice-activity detection, script words counted, words per
+  minute computed and logged per line. For a measured register, 110–165
+  wpm passes; 166–185 is flagged and listened to; above 185 fails and is
+  fixed before assembly; above 220 is absurd-speed failure and stops
+  delivery. A correct transcript does not prove natural delivery, and a
+  total runtime matching the board proves nothing — sped dialogue hides
+  inside normal runtime when pauses are added around it. Fix by
+  regenerating longer or splitting the line across coverage, re-voicing
+  at natural pace over silent picture, or — only when mildly fast — a
+  pitch-preserving slow-down that is then re-measured. Never time-stretch
+  speech to hit a runtime.
 - **Voiceprint and accent.** Similarity against canon within the healthy
   band, plus an accent/prosody listen. Numbers alone never pass a line.
 - **Colour.** Per-shot Lab transfer to the canonical record, then re-sample:
@@ -96,7 +108,9 @@ clips concatenated whole make the film's rhythm the generator's clip length.
 Nothing reaches the user until the assembled film — not only individual
 shots — passes: identity verdicts, layout checklist, census, dialogue
 exactness and language from the full-film transcript, speaker audit for
-every line window, prop lock, canon negatives, continuity strip, colour
+every line window, speech-rate audit (per-line words per minute in the
+final mix, fastest lines listed, median and maximum stated), prop lock,
+canon negatives, continuity strip, colour
 tolerances, pacing audit, sync gate, captions verified frame-per-caption,
 and the full trace audit below. Any failure loops internally: regenerate,
 re-audit, reassemble, re-verify. A film with a known failed shot is never
@@ -123,7 +137,7 @@ delivered, and a progress update never presents a failed shot as done.
 Log every failed shot with a class tag: identity-drift, layout-drift,
 occupant-swap, census-extra, prop-leak, name-collapse, language-switch,
 symbol-leak, dialogue-garble, speaker-misbinding, tint/exposure-drift,
-pacing-drag, phantom-audio, sync. When a class repeats — twice in one
+pacing-drag, sped-dialogue, phantom-audio, sync. When a class repeats — twice in one
 production or across productions — stop, root-cause it, amend the process
 with a **prevention** (a change to how shots are built, not only a new
 check), and verify the prevention on the next production. If the user
@@ -132,5 +146,6 @@ check miss it, and what measurement is added so the gate catches that class
 itself next time. Consult the register at every pre-flight.
 
 Pre-flight prevention, every production: animate from the cast plate;
-dialogue hardening from the first take; prompt lint; one canary shot fully
-audited before the rest generate.
+dialogue hardening from the first take; every line budgeted at natural
+speech pace with a clip long enough to hold it; prompt lint; one canary
+shot fully audited before the rest generate.

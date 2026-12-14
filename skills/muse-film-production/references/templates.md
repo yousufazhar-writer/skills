@@ -22,6 +22,7 @@ status: in production
 ## Choices locked for this production
 | Choice | Decision | Date |
 |---|---|---|
+| Audience / format / spoken language | [who it is for / film, trailer or clip / language that audience follows] | |
 | Style | [Paintbox Anime / named one-off look] | |
 | Generators | [image generator] / [video generator] | |
 | Music | [music-last / audio-first, no music] | |
@@ -29,6 +30,7 @@ status: in production
 
 ## Script lock
 - Status: [draft / approved YYYY-MM-DD]
+- Beat Book: [draft / approved with script YYYY-MM-DD; recreated after any script change]
 - File: [exact path]
 - Target runtime / timed total: [ ] / [ ]
 
@@ -96,19 +98,20 @@ status: in production
 
 One row per shot. A delivered cut carries these receipts.
 
-| Shot | Scene | Census (shown / names) | Still approved | Transcript exact + complete | Pitch median (Hz) | Voiceprint / accent | Colour ΔL/Δa/Δb, surfaces ΔE00 | Motion | Identity verdicts | Layout checklist | Speaker articulation | Props / scale | Trim (head / tail) | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S001 | | | | | | | | | | | | | | pass / re-roll |
+| Shot | Scene | Census (shown / names) | Still approved | Transcript exact + complete | Speech rate (wpm) | Pitch median (Hz) | Voiceprint / accent | Colour ΔL/Δa/Δb, surfaces ΔE00 | Motion | Identity verdicts | Layout checklist | Speaker articulation | Props / scale | Trim (head / tail) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S001 | | | | | | | | | | | | | | | pass / re-roll |
 
 ## Line audit (assembled film)
 
-| Line | Window | Audio stem source | Visible mouths in window | Articulation verdict | Caption verified |
-|---|---|---|---|---|---|
+| Line | Window | Audio stem source | Visible mouths in window | Articulation verdict | Speech rate (wpm) | Caption verified |
+|---|---|---|---|---|---|---|
 
 ## Delivery receipts
 
 - Runtime / average shot length / longest information pause (measured):
 - Five longest information pauses, timestamps, what fills them:
+- Speech rate: median / maximum words per minute across lines (measured register passes at 110–165; above 185 fails):
 - Sync gate: worst measured displacement (must be ≤80 ms):
 - Colour: worst ΔL/Δa/Δb and surface ΔE00 across shots:
 - Loudness: integrated LUFS / true peak:

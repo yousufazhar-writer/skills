@@ -24,6 +24,17 @@ locked dialogue cut.
   re-levelled without touching picture or dialogue. The assembled film with
   the full mix — not isolated stems — gets the ear verdict.
 
+## Speech rate — natural pace is a gate, not a preference
+
+Budget every line at natural delivery before generation (roughly 110–150
+words per minute measured, 130–160 conversational, never planned above
+170) and give it a clip long enough to hold it with breath and reaction
+time. Never fit a long line into a short clip and never time-stretch
+dialogue to hit a board or runtime. Measure words per minute per line on
+every clip and again in the assembled mix: 110–165 passes for a measured
+register, 166–185 is flagged and listened to, above 185 fails, above 220
+stops delivery. Report median and maximum in the delivery receipts.
+
 ## Non-speech events and effects
 
 - A scripted event (a scream, a crash, a bell the story turns on) is built
